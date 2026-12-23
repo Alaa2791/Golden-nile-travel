@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Fathy | Golden Nile Travel</title>
+  <style>
+    :root {
+      --navy: #0a2540;
+      --deep: #06182c;
+      --teal: #0e7490;
+      --gold: #c9a24b;
+      --gold-light: #e5c675;
+      --bg: #f6f8fb;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--deep), var(--navy) 60%, var(--teal));
+      color: #fff;
+      padding: 40px 20px 30px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero h1 { font-size: 3rem; letter-spacing: 0.6px; line-height: 1.15; }
+    .hero .brand-name { color: var(--gold-light); font-size: 1.7rem; font-weight: 800; margin-top: 6px; }
+    .hero .car-note { color: #e2e8f0; font-size: 1rem; margin-top: 8px; }
+
+    .slider-wrap {
+      position: relative;
+      max-width: 640px;
+      margin: 22px auto 0;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      border: 2px solid var(--gold);
+    }
+    .slider-stage {
+      height: 280px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .slider-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slider-stage img.is-logo { width: 100%; height: 100%; max-height: none%;max-width : none; object-fit: cover; padding: 0; }
+    .arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 40px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.95); color: var(--navy); font-size: 1.2rem; font-weight: 700; cursor: pointer;
+    }
+    .arrow.prev { left: 12px; }
+    .arrow.next { right: 12px; }
+    .counter {
+      position: absolute; right: 12px; bottom: 12px;
+      background: rgba(6,24,44,0.88); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+    }
+    .slider-bar {
+      padding: 10px 14px; background: #fff; color: var(--navy);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #e2e8f0;
+    }
+    .dots { display: flex; justify-content: center; gap: 7px; padding: 0 14px 12px; background: #fff; flex-wrap: wrap; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; border: none; background: #cbd5e1; cursor: pointer; }
+    .dot.active { background: var(--gold); transform: scale(1.25); }
+
+    section { max-width: 1040px; margin: 44px auto; padding: 0 20px; }
+    h2 { text-align: center; color: var(--navy); font-size: 1.7rem; margin-bottom: 8px; }
+    .line { width: 64px; height: 3px; background: var(--gold); margin: 0 auto 24px; border-radius: 2px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: #fff; border-radius: 12px; padding: 20px;
+      box-shadow: 0 6px 18px rgba(10,37,64,0.07); border-top: 4px solid var(--gold);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price { font-size: 1.5rem; font-weight: 800; color: var(--teal); margin: 6px 0 10px; }
+    label { display: block; margin-top: 10px; font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+    input, select, textarea {
+      width: 100%; padding: 9px 11px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      margin-top: 14px; width: 100%; padding: 12px; border: none; border-radius: 8px;
+      background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #b08a35); }
+    .small-btn {
+      padding: 6px 12px; border: none; border-radius: 6px; background: var(--navy); color: #fff; font-size: 0.82rem; cursor: pointer;
+    }
+
+    .box { background: #fff; border-radius: 14px; padding: 26px; box-shadow: 0 8px 24px rgba(10,37,64,0.08); border-top: 4px solid var(--teal); }
+    .review-box { text-align: center; border-top-color: var(--gold); }
+    footer { background: var(--deep); color: #cbd5e1; text-align: center; padding: 24px; margin-top: 50px; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Mohamed Fathy</h1>
+    <div class="brand-name">Golden Nile Travel</div>
+    <p class="car-note">Private Tourist Driver • Luxor &amp; Custom Trips Across Egypt</p>
+
+    <div class="slider-wrap">
+      <div class="slider-stage">
+        <img id="slideImg" src="1.jpeg" alt="Golden Nile Travel" />
+        <button type="button" class="arrow prev" onclick="moveSlide(-1)">&#8592;</button>
+        <button type="button" class="arrow next" onclick="moveSlide(1)">&#8594;</button>
+        <div class="counter" id="slideCounter">1 / 5</div>
+      </div>
+      <div class="slider-bar">
+        <strong id="slideTitle">Golden Nile Travel — Mohamed Fathy</strong>
+        <button type="button" class="small-btn" onclick="toggleGrid()">All Photos</button>
+      </div>
+      <div class="dots" id="slideDots"></div>
+      <div id="allGrid" style="display:none; padding:14px; background:#f8fafc; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px;"></div>
+    </div>
+  </header>
+
+  <section id="packages">
+    <h2>Ready-Made Trips</h2>
+    <div class="line"></div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>Temple Tour</h3>
+          <div class="price">$30</div>
+          <p>Private car transfer across Luxor.</p>
+          <label>Pickup Location / Pin</label>
+          <input type="text" id="loc-temple" placeholder="Paste Google Maps link or address" />
+          <button type="button" class="small-btn" style="margin-top:6px;" onclick="useGPS('loc-temple')">Send My Current Location</button>
+          <div class="row-2">
+            <div><label>Date</label><input type="date" id="date-temple" required /></div>
+            <div><label>Time</label><input type="time" id="time-temple" required /></div>
+          </div>
+        </div>
+        <button type="button" class="btn" onclick="bookPackage('Temple Tour', '$30', 'temple')">Accept &amp; Book on WhatsApp</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Hatshepsut Temple</h3>
+          <div class="price">$40</div>
+          <p>Private car transfer to West Bank.</p>
+          <label>Pickup Location / Pin</label>
+          <input type="text" id="loc-hatshepsut" placeholder="Paste Google Maps link or address" />
+          <button type="button" class="small-btn" style="margin-top:6px;" onclick="useGPS('loc-hatshepsut')">Send My Current Location</button>
+          <div class="row-2">
+            <div><label>Date</label><input type="date" id="date-hatshepsut" required /></div>
+            <div><label>Time</label><input type="time" id="time-hatshepsut" required /></div>
+          </div>
+        </div>
+        <button type="button" class="btn" onclick="bookPackage('Hatshepsut Temple', '$40', 'hatshepsut')">Accept &amp; Book on WhatsApp</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Dendera Temple</h3>
+          <div class="price">$60</div>
+          <p>Private round-trip transfer to Dendera.</p>
+          <label>Pickup Location / Pin</label>
+          <input type="text" id="loc-dendera" placeholder="Paste Google Maps link or address" />
+          <button type="button" class="small-btn" style="margin-top:6px;" onclick="useGPS('loc-dendera')">Send My Current Location</button>
+          <div class="row-2">
+            <div><label>Date</label><input type="date" id="date-dendera" required /></div>
+            <div><label>Time</label><input type="time" id="time-dendera" required /></div>
+          </div>
+        </div>
+        <button type="button" class="btn" onclick="bookPackage('Dendera Temple', '$60', 'dendera')">Accept &amp; Book on WhatsApp</button>
+      </div>
+    </div>
+  </section><section id="custom">
+    <h2>Custom Trip Request</h2>
+    <div class="line"></div>
+    <div class="box">
+      <form onsubmit="bookCustom(event)">
+        <div class="row-2">
+          <div>
+            <label>Pickup From</label>
+            <input type="text" id="c-from" placeholder="Hotel / Airport / City" required />
+          </div>
+          <div>
+            <label>Destination To</label>
+            <input type="text" id="c-to" placeholder="Where do you want to go?" required />
+          </div>
+        </div>
+
+        <label>Pickup Location / Pin</label>
+        <input type="text" id="loc-custom" placeholder="Paste Google Maps link or address" />
+        <button type="button" class="small-btn" style="margin-top:6px;" onclick="useGPS('loc-custom')">Send My Current Location</button>
+
+        <div class="row-2">
+          <div>
+            <label>Number of Passengers</label>
+            <select id="c-pax">
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+              <option value="5">5 Passengers</option>
+              <option value="6">6 Passengers</option>
+              <option value="7+">7+ Passengers (Larger Van)</option>
+            </select>
+          </div>
+          <div>
+            <label>Notes (Optional)</label>
+            <input type="text" id="c-notes" placeholder="Extra stops, luggage, etc." />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div><label>Date</label><input type="date" id="c-date" required /></div>
+          <div><label>Time</label><input type="time" id="c-time" required /></div>
+        </div>
+
+        <button type="submit" class="btn btn-gold">Send Custom Trip Request on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+ <section id="reviews">
+    <h2>Traveler Reviews</h2>
+    <div class="line"></div>
+    <div class="box" style="border-top-color: var(--gold);">
+      <form onsubmit="addReview(event)">
+        <div class="row-2">
+          <div>
+            <label>Your Name</label>
+            <input type="text" id="r-name" placeholder="e.g., Anna, John" required />
+          </div>
+          <div>
+            <label>Rating</label>
+            <select id="r-stars">
+              <option value="5">★★★★★ (5/5)</option>
+              <option value="4">★★★★☆ (4/5)</option>
+              <option value="3">★★★☆☆ (3/5)</option>
+              <option value="2">★★☆☆☆ (2/5)</option>
+              <option value="1">★☆☆☆☆ (1/5)</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Your Review</label>
+        <textarea id="r-text" rows="3" placeholder="Share your experience with Mohamed Fathy..." required></textarea>
+
+        <button type="submit" class="btn btn-gold">Post Review</button>
+      </form>
+    </div>
+
+    <div id="reviewsList" class="grid" style="margin-top: 22px;"></div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Mohamed Fathy — Golden Nile Travel. Private tourist transport in Egypt.</p>
+  </footer>
+
+  <script>
+    const PHONE = "201093231175"; // <-- غيري الرقم لرقم محمد فتحي الحقيقي
+
+    const slides = [
+      { src: "1.jpeg", title: "Golden Nile Travel — Mohamed Fathy", isLogo: true },
+      { src: "2.jpeg", title: "Luxor Temples & Monuments", isLogo: false },
+      { src: "3.jpeg", title: "Ancient Egyptian Sites", isLogo: false },
+      { src: "4.jpeg", title: "Museums & Heritage", isLogo: false },
+      { src: "5.jpeg", title: "Private Tours in Egypt", isLogo: false }
+    ];
+
+    let idx = 0;
+
+    function renderSlide() {
+      const s = slides[idx];
+      const img = document.getElementById("slideImg");
+      img.src = s.src;
+      img.alt = s.title;
+      img.className = s.isLogo ? "is-logo" : "";
+      document.getElementById("slideTitle").textContent = s.title;
+      document.getElementById("slideCounter").textContent = `${idx + 1} / ${slides.length}`;
+      document.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+
+    function moveSlide(step) {
+      idx = (idx + step + slides.length) % slides.length;
+      renderSlide();
+    }
+
+    function toggleGrid() {
+      const g = document.getElementById("allGrid");
+      if (g.style.display === "none") {
+        g.innerHTML = slides.map(s => `<img src="${s.src}" alt="${s.title}" style="width:100%;height:105px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="idx=${slides.indexOf(s)};renderSlide();" />`).join("");
+        g.style.display = "grid";
+      } else {
+        g.style.display = "none";
+      }
+    }
+
+    const dotsBox = document.getElementById("slideDots");
+    slides.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "dot" + (i === 0 ? " active" : "");
+      b.onclick = () => { idx = i; renderSlide(); };
+      dotsBox.appendChild(b);
+    });
+    renderSlide();
+
+    function useGPS(inputId) {
+      if (!navigator.geolocation) {
+        alert("GPS is not supported in this browser. Please paste your Google Maps link.");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const link = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+          document.getElementById(inputId).value = link;
+        },
+        () => alert("Could not get location. Please allow location access or paste your Google Maps link.")
+      );
+    }
+
+    function bookPackage(name, price, key) {
+      const loc = document.getElementById(`loc-${key}`).value || "Not provided yet";
+      const date = document.getElementById(`date-${key}`).value;
+      const time = document.getElementById(`time-${key}`).value;
+      if (!date || !time) { alert("Please select Date and Time first."); return; }
+
+      const msg = `Hello Mohamed! I accept this offer with Golden Nile Travel:%0A- Trip: ${name} (${price})%0A- Date: ${date}%0A- Time: ${time}%0A- Pickup Location: ${encodeURIComponent(loc)}`;
+      window.open(`https://wa.me/${PHONE}?text=${msg}`, "_blank");
+    }
+
+    function bookCustom(e) {
+      e.preventDefault();
+      const from = document.getElementById("c-from").value;
+      const to = document.getElementById("c-to").value;
+      const loc = document.getElementById("loc-custom").value || "Not provided yet";
+      const pax = document.getElementById("c-pax").value;
+      const date = document.getElementById("c-date").value;
+      const time = document.getElementById("c-time").value;
+      const notes = document.getElementById("c-notes").value || "None";
+
+      const msg = `Hello Mohamed! Custom trip request (Golden Nile Travel):%0A- From: ${from}%0A- To: ${to}%0A- Passengers: ${pax}%0A- Date: ${date}%0A- Time: ${time}%0A- Pickup Location: ${encodeURIComponent(loc)}%0A- Notes: ${notes}`;
+      window.open(`https://wa.me/${PHONE}?text=${msg}`, "_blank");
+    }
+let savedReviews = JSON.parse(localStorage.getItem("gnt_reviews") || "[]");
+
+    function renderReviews() {
+      const box = document.getElementById("reviewsList");
+      if (!box) return;
+      if (savedReviews.length === 0) {
+        box.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align:center; color:#64748b;">No reviews yet. Be the first traveler to share your experience!</div>`;
+        return;
+      }
+      box.innerHTML = savedReviews.map(r => `
+        <div class="card">
+          <div>
+            <div style="color:#c9a24b; font-size:1.15rem; margin-bottom:6px;">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div>
+            <p style="color:#1e293b;">"${r.text}"</p>
+          </div>
+          <small style="display:block; margin-top:10px; color:#0a2540; font-weight:700;">— ${r.name} • ${r.date}</small>
+        </div>
+      `).join("");
+    }
+
+    function addReview(e) {
+      e.preventDefault();
+      const name = document.getElementById("r-name").value.trim();
+      const stars = Number(document.getElementById("r-stars").value);
+      const text = document.getElementById("r-text").value.trim();
+      if (!name || !text) return;
+
+      savedReviews.unshift({
+        name,
+        stars,
+        text,
+        date: new Date().toLocaleDateString("en-US", { month: "short", year: "numeric" })
+      });
+      localStorage.setItem("gnt_reviews", JSON.stringify(savedReviews));
+      e.target.reset();
+      renderReviews();
+    }
+
+    renderReviews();
+   
+  </script>
+</body>
+</html>
